@@ -497,6 +497,10 @@
     .ln { stroke-dashoffset: 0; } .fade { opacity: 1; }
     .sky__stars { transform: none; }
   }
+  .foot__egg { color: var(--dim); text-decoration: none; }
+  .foot__egg:hover { color: var(--sc-ink); }
+  .foot__egg kbd { font-family: var(--sc-font-mono); font-size: 0.72rem; padding: 1px 6px; margin-left: 4px; border-radius: 4px;
+    border: 1px solid var(--line-strong); color: var(--sc-ink-soft); }
 </style>
 </head>
 <body>
@@ -872,6 +876,7 @@
           <span>© <span data-year>2026</span> Arshbir Bhamra</span>
           <span>arshbirbhamra@gmail.com</span>
           <span>Aerospace Engineering · University of Illinois Urbana-Champaign</span>
+          <a href="#" data-open-console class="foot__egg">Mission console <kbd>`</kbd></a>
         </footer>
       </div>
     </div>
@@ -1039,5 +1044,6 @@
   document.querySelectorAll("[data-year]").forEach(function (e) { e.textContent = new Date().getFullYear(); });
 })();
 </script>
+<script src="assets/js/eggs.js"></script>
 </body>
 </html>
