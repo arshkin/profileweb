@@ -118,6 +118,7 @@
 
   var buf = "", konami = "ArrowUp ArrowUp ArrowDown ArrowDown ArrowLeft ArrowRight ArrowLeft ArrowRight b a".split(" "), ki = 0;
   addEventListener("keydown", function (e) {
+    if (document.documentElement.classList.contains("gating")) return;
     if (e.key === "Escape" && launchCancel) { launchCancel(); return; }
     if (typing(e) || e.metaKey || e.ctrlKey || e.altKey) return;
     var key = e.key.length === 1 ? e.key.toLowerCase() : e.key;
@@ -388,6 +389,16 @@
   function arm(e) {
     if (e.target && e.target.closest && e.target.closest(".egg-music")) return;
     ["pointerdown", "keydown", "touchend"].forEach(function (t) { removeEventListener(t, arm, true); });
+    var h = document.documentElement;
+    /* During the launch gate, hold the music until the page opens; the
+       visitor's press already counts as the interaction browsers require. */
+    if (h.classList.contains("gating")) {
+      var mo = new MutationObserver(function () {
+        if (!h.classList.contains("gating")) { mo.disconnect(); setTimeout(function () { if (want && !musicOn) { startMusic(); showState(true); } }, 400); }
+      });
+      mo.observe(h, { attributes: true, attributeFilter: ["class"] });
+      return;
+    }
     if (want && !musicOn) { startMusic(); showState(true); }
   }
   if (want) {
