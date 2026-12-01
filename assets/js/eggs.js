@@ -367,15 +367,34 @@
     '<path class="x" d="M16 9.5l5 5m0-5l-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>' +
     '<span class="egg-music__eq" aria-hidden="true"><i></i><i></i><i></i></span>';
   document.body.appendChild(mb);
-  function setMusic(on) {
-    if (on && !startMusic()) return;
-    if (!on) stopMusic();
+  /* On by default. Browsers block sound until the visitor interacts, so the
+     ambience is armed and starts on the first click, tap or key press. A
+     visitor who mutes it stays muted on later visits. */
+  var want = true;
+  try { want = localStorage.getItem("egg-music") !== "off"; } catch (e) {}
+  function showState(on) {
     mb.classList.toggle("on", on);
     mb.setAttribute("aria-pressed", on ? "true" : "false");
     mb.setAttribute("aria-label", on ? "Mute space ambience" : "Play space ambience");
   }
-  mb.addEventListener("click", function () { setMusic(!musicOn); });
-  cmds.music = function () { setMusic(!musicOn); out(musicOn ? "ambience on. headphones recommended." : "ambience off.", musicOn ? "ok" : "d"); };
+  function setMusic(on) {
+    want = on;
+    try { localStorage.setItem("egg-music", on ? "on" : "off"); } catch (e) {}
+    if (on && !startMusic()) { showState(false); return; }
+    if (!on) stopMusic();
+    showState(on);
+  }
+  mb.addEventListener("click", function () { setMusic(!want); });
+  function arm(e) {
+    if (e.target && e.target.closest && e.target.closest(".egg-music")) return;
+    ["pointerdown", "keydown", "touchend"].forEach(function (t) { removeEventListener(t, arm, true); });
+    if (want && !musicOn) { startMusic(); showState(true); }
+  }
+  if (want) {
+    showState(true);
+    ["pointerdown", "keydown", "touchend"].forEach(function (t) { addEventListener(t, arm, true); });
+  }
+  cmds.music = function () { setMusic(!want); out(want ? "ambience on. headphones recommended." : "ambience off.", want ? "ok" : "d"); };
   cmds.help = (function (h) { return function () { h(); out("  music        toggle space ambience"); }; })(cmds.help);
 
   var mcss = document.createElement("style");
