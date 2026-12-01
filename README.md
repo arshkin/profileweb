@@ -31,4 +31,3 @@ Keep images under about 500 KB each. Export them as JPG at around 2000 px wide.
 
 ## Still needed
 - Test results for the ground station: search `PLACEHOLDER` in `projects/ground-station.html`
-- HomeTern timeline or demo video: search `PLACEHOLDER` in `projects/hometern.html`
