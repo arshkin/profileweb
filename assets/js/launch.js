@@ -33,7 +33,7 @@
     "font:500 .72rem 'Geist Mono',ui-monospace,Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;",
     "transition:color .16s ease-out,border-color .16s ease-out}",
     ".lg__skip:hover{color:#eef2f6;border-color:#7cc4ff}.lg__skip:focus-visible{outline:2px solid #7cc4ff;outline-offset:3px}",
-    ".lg__go{position:absolute;left:50%;bottom:clamp(28px,8vh,72px);translate:-50% 0;display:grid;justify-items:center;gap:12px;pointer-events:auto}",
+    ".lg__go{position:absolute;left:50%;bottom:clamp(28px,8vh,72px);translate:-50% 0;width:min(92vw,680px);display:grid;justify-items:center;gap:12px;pointer-events:auto}",
     ".lg__btn{position:relative;width:112px;height:112px;border-radius:50%;border:0;padding:0;cursor:pointer;",
     "background:radial-gradient(circle at 50% 40%,#1a2433,#0b1018);color:#eef2f6;touch-action:none;user-select:none;-webkit-user-select:none;",
     "box-shadow:0 18px 40px -16px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.08);transition:transform .12s ease-out}",
@@ -43,6 +43,7 @@
     ".lg__btn .prg{fill:none;stroke:#ff8a3d;stroke-width:3.5;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}",
     ".lg__btn span{position:relative;font:800 1rem 'Archivo',system-ui,sans-serif;font-stretch:125%;letter-spacing:.06em;text-transform:uppercase}",
     ".lg__hint{font-family:'Geist Mono',ui-monospace,Consolas,monospace;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:#9aa6b5;text-align:center}",
+    ".lg__title{font:700 clamp(1.15rem,2.6vw,1.75rem) 'Archivo',system-ui,sans-serif;font-stretch:118%;text-transform:uppercase;letter-spacing:.03em;color:#eef2f6;text-align:center;margin-bottom:6px;text-wrap:balance}.lg__title b{color:#7cc4ff;font-weight:800}",
     ".lg__count{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;z-index:2}",
     ".lg__count b{font:800 clamp(5rem,20vw,14rem) 'Archivo',system-ui,sans-serif;font-stretch:125%;letter-spacing:-.03em;line-height:1;",
     "color:#eef2f6;opacity:0;transform:scale(.92);transition:opacity .18s ease-out,transform .5s cubic-bezier(.23,1,.32,1)}",
@@ -62,7 +63,7 @@
   gate.className = "lg";
   gate.setAttribute("role", "dialog");
   gate.setAttribute("aria-modal", "true");
-  gate.setAttribute("aria-label", "Launch the portfolio");
+  gate.setAttribute("aria-label", "Launch into Arshbir Bhamra's portfolio");
   gate.innerHTML =
     '<canvas aria-hidden="true"></canvas>' +
     '<div class="lg__ui">' +
@@ -72,8 +73,8 @@
         '<div class="lg__row"><span>Recovery</span><i>GO</i></div>' +
         '<div class="lg__row"><span>Range</span><i>GO</i></div>' +
       '</div>' +
-      '<div class="lg__go">' +
-        '<button type="button" class="lg__btn" aria-label="Press and hold to launch">' +
+      '<div class="lg__go"><div class="lg__title">Launch into <b>Arshbir&rsquo;s</b> portfolio</div>' +
+        '<button type="button" class="lg__btn" aria-label="Press and hold to launch into Arshbir Bhamra&rsquo;s portfolio">' +
           '<svg viewBox="0 0 112 112" aria-hidden="true"><circle class="trk" cx="56" cy="56" r="52"/>' +
           '<circle class="prg" cx="56" cy="56" r="52" pathLength="1"/></svg><span>Launch</span></button>' +
         '<div class="lg__hint">Press and hold<span class="lg__kbd"> · or hold space</span></div>' +
@@ -106,8 +107,9 @@
     W = innerWidth; H = innerHeight;
     cv.width = W * DPR; cv.height = H * DPR;
     cx.setTransform(DPR, 0, 0, DPR, 0, 0);
-    groundY = H * 0.66;
-    L = Math.min(H * 0.38, W * 1.2, 330);
+    var portrait = W < 600;
+    groundY = H * (portrait ? 0.58 : 0.66);
+    L = Math.min(H * (portrait ? 0.31 : 0.38), W * 1.2, 330);
     rw = L * 0.072;
   }
   size();
